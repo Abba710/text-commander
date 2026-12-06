@@ -10,6 +10,7 @@ export interface CommandStore {
 
 export interface EntitlementStore {
   entitlements: UserPermissions;
-  loaded: boolean;
   setEntitlements: (data: UserPermissions) => void;
+  loading: boolean;
+  setLoading: (loading: boolean) => void;
 }

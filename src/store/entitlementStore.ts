@@ -9,8 +9,9 @@ export const useEntitlementStore = create<EntitlementStore>()(
   persist(
     (set) => ({
       entitlements: {},
-      loaded: false,
       setEntitlements: (entitlements) => set({ entitlements }),
+      loading: false,
+      setLoading: (loading) => set({ loading }),
     }),
     {
       name: STORE_KEY,

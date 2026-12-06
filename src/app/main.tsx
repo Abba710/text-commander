@@ -4,7 +4,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import "@/index.css";
 import Router from "./router";
 import { ThemeProvider } from "@/context/theme";
+import { startAuthSync } from "@/service/start-auth-sync";
 
+startAuthSync();
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ThemeProvider>

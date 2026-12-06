@@ -10,7 +10,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Terminal, Loader2 } from "lucide-react";
 
 export function AuthModal() {
-  const { user, signInWithGoogle, loading, initialize } = useAuth();
+  const { user, signInWithGoogle, loading, initializing } = useAuth();
 
   const loadingKey = String(Boolean(loading)) as "true" | "false";
   const states = {
@@ -29,7 +29,7 @@ export function AuthModal() {
   const t = states[loadingKey];
 
   return (
-    !initialize && (
+    !initializing && (
       <Dialog open={!user} disablePointerDismissal>
         <DialogContent
           showCloseButton={false}
