@@ -6,6 +6,7 @@ import { mapUser } from "@/hooks/use-auth";
 import { parseEntitlements } from "@/domain/entitlements/parseEntitlements";
 
 let started = false;
+useEntitlementStore.getState().setLoading(true);
 
 const loadEntitlements = async () => {
   try {
@@ -13,6 +14,7 @@ const loadEntitlements = async () => {
     if (entitlements.success) {
       const parsedEntitlements = parseEntitlements(entitlements.data);
       useEntitlementStore.getState().setEntitlements(parsedEntitlements);
+      useEntitlementStore.getState().setLoading(false);
     }
   } catch (error) {
     console.log("entitlements loading error", error);

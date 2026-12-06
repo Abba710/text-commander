@@ -230,7 +230,8 @@ export function TrialExpiredModal({
   const goNext = () => setIndex(nextIndex);
 
   return (
-    !loading && (
+    !loading &&
+    open && (
       <Dialog open={open} onOpenChange={onOpenChange} disablePointerDismissal>
         <DialogContent
           showCloseButton={false}

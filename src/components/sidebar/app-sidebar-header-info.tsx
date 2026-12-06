@@ -47,7 +47,7 @@ type StatusKey = keyof typeof statusConfig;
 
 function getStatusKey(user: unknown, featureType?: string): StatusKey {
   if (!featureType && user) {
-    return "expired";
+    return "loading";
   }
   if (featureType && featureType in statusConfig) {
     return featureType as StatusKey;
