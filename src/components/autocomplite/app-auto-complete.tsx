@@ -39,6 +39,11 @@ export function AutoComplete({
   // User press enter or chose command
   const handleOnActive = (value: string, selected: CommandType) => {
     const argsLenght = selected.args.length;
+    const start = value.indexOf("#");
+    if (start === -1) return;
+
+    const head = value.slice(0, start); // text before "#"
+    const tail = value.slice(start); // from "#" to the end
 
     // If command have no arguments
     if (argsLenght < 1) {
@@ -51,14 +56,20 @@ export function AutoComplete({
     else {
       // Parse command
       const insertedCommand = value.match(
-        new RegExp(`^#\\S+(?:\\s+\\S+){${argsLenght}}`),
+        new RegExp(`#\\S+(?:\\s+\\S+){${argsLenght}}`),
       )?.[0];
 
-      // If no arguments are provided
+      // Arguments not provided yet
       if (!insertedCommand) {
-        const newValue = value.replace(/#\S*/, selected.trigger + " ");
-        setValue(newValue);
-        setCursor(field, newValue);
+        if (tail.startsWith(selected.trigger + " ")) return;
+
+        // Replace only the first word after "#" with the full trigger + one space
+        const word = tail.match(/^#\S*/)?.[0] ?? "";
+        const next =
+          head + selected.trigger + " " + tail.slice(word.length).trimStart();
+
+        setValue(next);
+        setCursor(field, next);
         return;
       }
 
