@@ -16,7 +16,8 @@ import { useKbrd } from "@/hooks/use-kbrd";
 import { setCursor } from "@/lib/cursor-setter";
 import { useAuth } from "@/hooks/use-auth";
 import { SignIn } from "./sign-in";
-
+import { useEntitlements } from "@/hooks/use-entitlement";
+import { TrialExpiredCard } from "./client-expired-banner";
 export function AutoComplete({
   value,
   field,
@@ -27,7 +28,9 @@ export function AutoComplete({
   setValue: (value: string) => void;
 }) {
   const { user, initializing } = useAuth();
+  const [bannerLoading, setBannerLoading] = useState(false);
   const searchQueue = useSearch();
+  const { entitlements } = useEntitlements();
   const isCommandMode = value.includes("#");
   const [trigger, setTrigger] = useState("");
   const commandRef = useRef<HTMLDivElement>(null);
@@ -84,6 +87,18 @@ export function AutoComplete({
   if (!isCommandMode) return null;
   if (initializing) return null;
   if (!user) return <SignIn />;
+  if (!entitlements.core)
+    return (
+      <TrialExpiredCard
+        loading={bannerLoading}
+        stats={{ commands: 14, insertions: 1248, minutesSaved: 310 }}
+        onActivate={() => {
+          setBannerLoading(true);
+          window.open("chrome-extension://apgnphfkjflpcoopljcmngkbenajnpoc/");
+        }}
+      />
+    );
+
   return (
     <>
       <Command ref={commandRef} loop>

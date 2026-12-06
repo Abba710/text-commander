@@ -4,6 +4,7 @@ import { useFocusedField } from "@/hooks/use-focused-field";
 import type { FieldTypes } from "@/types/app-types";
 import { useSearch } from "@/hooks/use-search";
 import { useAuth } from "@/hooks/use-auth";
+import { useEntitlements } from "@/hooks/use-entitlement";
 
 const MIN_WIDTH = 280;
 
@@ -28,6 +29,7 @@ function writeValue(el: FieldTypes, next: string) {
 
 export function FieldAutoComplete() {
   const { user } = useAuth();
+  const { entitlements } = useEntitlements();
   const searchQueue = useSearch();
   const field = useFocusedField();
   const [value, setValue] = useState("");
@@ -67,7 +69,7 @@ export function FieldAutoComplete() {
     console.log("user from effect: ", user);
     setSpace(calcSpace());
     setWindowWidth(calcWidth());
-  }, [user, rect]);
+  }, [user, entitlements, rect]);
 
   const handleSetValue = (next: string) => {
     if (!field) return;
@@ -78,9 +80,8 @@ export function FieldAutoComplete() {
   if (!field || !rect) return null;
 
   function calcSpace() {
-    if (!user) {
-      return 280;
-    }
+    if (!user) return 280;
+    if (!entitlements.core) return 250;
     return searchQueue.flattenedCommands.length > 3 ? 55 * 5 : 150;
   }
 
